@@ -10,6 +10,7 @@ LOOKBACK = 60       # свечей для поиска ноги
 MIN_LEG = 0.10      # минимальная нога вниз, 10%
 ZONE = (0.5, 0.786) # зона отката по Фибо
 EMA_LEN = 50
+MIN_RR = 1.5
 STATE = "state.json"
 
 
@@ -78,13 +79,15 @@ def main():
         if price > ema(cl, EMA_LEN):  # фильтр тренда
             continue
 
+        stop = H * 1.002
+        rr = (price - L) / (stop - price)
+        if rr < MIN_RR:
+            continue
+
         key = f"{sym}_{ts[iH]}"
         if key in sent:
             continue
         sent[key] = int(time.time())
-
-        stop = H * 1.002
-        rr = (price - L) / (stop - price)
         name = sym.replace("-USDT-SWAP", "")
         tg(
             f"🔻 <b>{name}/USDT</b> шорт-сетап ({BAR})\n"
