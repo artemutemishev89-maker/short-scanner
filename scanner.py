@@ -4,7 +4,7 @@ TG_TOKEN = os.environ["TG_TOKEN"]
 TG_CHAT = os.environ["TG_CHAT_ID"]
 BASE = "https://www.okx.com"
 
-TOP_N = 80          # сколько монет по объёму сканировать
+TOP_N = 120          # сколько монет по объёму сканировать
 BAR = "2H"          # таймфрейм
 LOOKBACK = 60       # свечей для поиска ноги
 MIN_LEG = 0.12      # минимальная нога вниз, 10%
